@@ -1,31 +1,21 @@
-name: DevOps CI/CD Pipeline
-
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Source Code
-        uses: actions/checkout@v3
-
-      - name: Build Docker Image
-        run: |
-          cd app
-          docker build -t devops-lab-app:latest .
-          
-      # Note: In a real-world scenario, you would push this image to a container registry like Docker Hub or AWS ECR.
-      # And then pull it in your Kubernetes cluster.
-
-      - name: Set up Kubernetes CLI
-        uses: azure/setup-kubectl@v3
-        
-      - name: Deploy Application to Kubernetes
-        run: |
-          # This assumes that kubeconfig is provided via action secrets or runner configuration
-          # echo "${{ secrets.KUBECONFIG }}" > $HOME/.kube/config
-          kubectl apply -f k8s/deployment.yml
-          kubectl apply -f k8s/service.yml
+name: DevOps CI/CD Pipeline 
+ 
+on: 
+  push: 
+    branches: [ "main" ] 
+ 
+jobs: 
+  build-deploy: 
+    runs-on: ubuntu-latest 
+ 
+    steps: 
+    - name: Checkout Code 
+      uses: actions/checkout@v3 
+ 
+    - name: Build Docker Image 
+      run: docker build -t devops-lab-app ./app 
+ 
+    - name: Deploy to Kubernetes 
+      run: | 
+        kubectl apply -f k8s/deployment.yml 
+        kubectl apply -f k8s/service.yml
